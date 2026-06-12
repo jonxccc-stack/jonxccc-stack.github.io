@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BHK Guild Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Segoe UI',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.90)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e');
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+.logo-bhk{
+
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+}
+
+.logo-bhk h1{
+
+    font-size:4rem;
+
+    color:#00e5ff;
+
+    text-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+.logo-bhk p{
+
+    color:#ccc;
+    font-size:1.2rem;
+    letter-spacing:3px;
+}
+
+.container{
+
+    width:90%;
+    max-width:1000px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    background:rgba(15,15,15,.92);
+
+    border:2px solid #00e5ff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 20px #00e5ff,
+    0 0 40px rgba(0,229,255,.4);
+}
+
+.panel{
+
+    padding:40px;
+}
+
+.panel:first-child{
+
+    border-right:1px solid rgba(255,255,255,.1);
+}
+
+.panel h2{
+
+    margin-bottom:20px;
+
+    color:#00e5ff;
+
+    text-shadow:
+    0 0 10px #00e5ff;
+}
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin:10px 0;
+
+    background:#222;
+
+    border:1px solid #00e5ff;
+
+    border-radius:8px;
+
+    color:white;
+}
+
+input:focus{
+
+    outline:none;
+
+    box-shadow:
+    0 0 10px #00e5ff;
+}
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:
+    linear-gradient(45deg,#00e5ff,#0084ff);
+
+    transition:.3s;
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:
+    0 0 15px #00e5ff,
+    0 0 30px #00e5ff;
+}
+
+.error{
+
+    color:#ff4444;
+
+    margin-top:10px;
+
+    font-size:14px;
+}
+
+.info-admin{
+
+    margin-top:20px;
+
+    padding:10px;
+
+    background:#1f1f1f;
+
+    border-left:4px solid #00e5ff;
+
+    border-radius:8px;
+
+    color:#ccc;
+
+    font-size:14px;
+}
+
+@media(max-width:800px){
+
+.container{
+
+grid-template-columns:1fr;
+}
+
+.panel:first-child{
+
+border-right:none;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo-bhk h1{
+
+font-size:2.5rem;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="logo-bhk">
+
+<h1>⚔️ BHK ⚔️</h1>
+
+<p>
+Guild Management System
+</p>
+
+</div>
+
+<div class="container">
+
+<!-- REGISTRO -->
+
+<div class="panel">
+
+<h2>📝 Registro</h2>
+
+<input
+type="text"
+id="regUsuario"
+placeholder="Usuario">
+
+<input
+type="password"
+id="regPassword"
+placeholder="Contraseña">
+
+<input
+type="password"
+id="regConfirmar"
+placeholder="Confirmar contraseña">
+
+<button onclick="registrar()">
+Registrarse
+</button>
+
+<p
+id="errorRegistro"
+class="error">
+</p>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="panel">
+
+<h2>🔑 Inicio de Sesión</h2>
+
+<input
+type="text"
+id="loginUsuario"
+placeholder="Usuario">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Contraseña">
+
+<button onclick="iniciarSesion()">
+Entrar
+</button>
+
+<p
+id="errorLogin"
+class="error">
+</p>
+
+<div class="info-admin">
+
+<b>Administrador por defecto</b>
+
+<br><br>
+
+Usuario: admin
+
+<br>
+
+Contraseña: 1234
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let usuarios = JSON.parse(
+localStorage.getItem("usuarios")
+) || [
+
+{
+usuario:"admin",
+password:"1234",
+tipo:"admin"
+}
+
+];
+
+function registrar(){
+
+const usuario =
+document.getElementById("regUsuario").value.trim();
+
+const password =
+document.getElementById("regPassword").value;
+
+const confirmar =
+document.getElementById("regConfirmar").value;
+
+const error =
+document.getElementById("errorRegistro");
+
+error.innerHTML = "";
+
+if(
+usuario === "" ||
+password === "" ||
+confirmar === ""
+){
+
+error.innerHTML =
+"Completa todos los campos";
+
+return;
+}
+
+if(password !== confirmar){
+
+error.innerHTML =
+"Las contraseñas no coinciden";
+
+return;
+}
+
+const existe =
+usuarios.find(
+u =>
+u.usuario.toLowerCase()
+===
+usuario.toLowerCase()
+);
+
+if(existe){
+
+error.innerHTML =
+"El usuario ya existe";
+
+return;
+}
+
+usuarios.push({
+
+usuario,
+password,
+tipo:"usuario"
+
+});
+
+localStorage.setItem(
+"usuarios",
+JSON.stringify(usuarios)
+);
+
+alert("Usuario registrado correctamente");
+
+document.getElementById("regUsuario").value="";
+document.getElementById("regPassword").value="";
+document.getElementById("regConfirmar").value="";
+}
+
+function iniciarSesion(){
+
+const usuario =
+document.getElementById("loginUsuario").value;
+
+const password =
+document.getElementById("loginPassword").value;
+
+const error =
+document.getElementById("errorLogin");
+
+error.innerHTML = "";
+
+const encontrado =
+usuarios.find(
+u =>
+u.usuario === usuario &&
+u.password === password
+);
+
+if(!encontrado){
+
+error.innerHTML =
+"Usuario o contraseña incorrectos";
+
+return;
+}
+
+localStorage.setItem(
+"usuarioActual",
+JSON.stringify(encontrado)
+);
+
+window.location.href =
+"Pagina principal.html";
+}
+
+</script>
+
+</body>
+</html>

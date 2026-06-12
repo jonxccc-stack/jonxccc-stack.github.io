@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Roles</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    padding:20px;
+    background:
+    linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.9)),
+    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920');
+    background-size:cover;
+    background-attachment:fixed;
+    color:white;
+}
+.btn-volver{
+    text-decoration:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-volver:hover{
+    transform:scale(1.05);
+    box-shadow:
+    0 0 15px #ff9800,
+    0 0 30px #ff5722;
+}
+h1{
+    text-align:center;
+    font-size:3rem;
+    color:#00e5ff;
+    text-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+h2{
+    color:#ffd700;
+    text-shadow:0 0 10px #ffd700;
+}
+
+#contenido{
+    transition:.3s;
+}
+
+.blur{
+    filter:blur(8px);
+    pointer-events:none;
+    user-select:none;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-content{
+    background:#111;
+    border:2px solid #00e5ff;
+    width:400px;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px #00e5ff;
+}
+
+.modal-content input{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    background:#222;
+    border:1px solid #00e5ff;
+    color:white;
+    border-radius:8px;
+}
+
+button{
+    background:linear-gradient(45deg,#00e5ff,#008cff);
+    border:none;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:
+    0 0 15px #00e5ff,
+    0 0 30px #00e5ff;
+}
+
+.rol{
+    margin:15px 0;
+    padding:15px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.rol:hover{
+    transform:translateY(-3px);
+}
+
+.disponible{
+    background:rgba(0,255,120,.15);
+    border:2px solid #00ff78;
+    box-shadow:0 0 15px #00ff78;
+}
+
+.ocupado{
+    background:rgba(255,50,50,.15);
+    border:2px solid #ff4444;
+    box-shadow:0 0 15px #ff4444;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+    background:rgba(0,0,0,.6);
+}
+
+th{
+    background:#00e5ff;
+    color:black;
+}
+
+th,td{
+    border:1px solid #444;
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:rgba(255,255,255,.05);
+}
+
+#panelAdmin{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border:2px solid #ffd700;
+    border-radius:10px;
+    background:rgba(0,0,0,.7);
+    box-shadow:0 0 15px #ffd700;
+}
+
+#sesion{
+    font-size:18px;
+    color:#00ff78;
+    text-shadow:0 0 10px #00ff78;
+}
+
+.error{
+    color:#ff5555;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div id="contenido">
+
+<a href="Pagina principal.html" class="btn-volver">
+⬅ Volver
+</a>
+<h1>Roles Brawleo</h1>
+<p id="sesion">
+Cargando sesión...
+</p>
+<p id="sesion">
+No has iniciado sesión
+</p>
+
+<h2>Roles</h2>
+
+<div id="roles"></div>
+
+<h2>Historial</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Usuario</th>
+<th>Rol</th>
+<th>Acción</th>
+<th>Fecha</th>
+</tr>
+</thead>
+
+<tbody id="historial"></tbody>
+
+</table>
+
+<div id="panelAdmin">
+
+<h2>Panel Administrador</h2>
+
+<input
+type="text"
+id="nuevoRol"
+placeholder="Nombre del nuevo rol">
+
+<button onclick="crearRol()">
+Crear Rol
+</button>
+
+</div>
+
+</div>
+
+<script>
+let usuarioActual =
+JSON.parse(
+localStorage.getItem("usuarioActual")
+);
+
+if(!usuarioActual){
+
+alert("Debes iniciar sesión");
+
+window.location.href =
+"index.html";
+
+}
+
+// Mostrar usuario conectado
+document.getElementById("sesion").innerHTML =
+"Sesión iniciada como: <b>" +
+usuarioActual.usuario +
+"</b>";
+
+
+let roles = [
+
+/* DPS */
+
+{
+    nombre:"⚔️ DPS - Hoja Infinita",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Cazaespíritus",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Manos Infernales",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Romperreinos",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Colmillo Demoníaco",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Brazales de Batalla",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Zarpas Osunas",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Guanteletes de Púas",
+    ocupadoPor:null
+},
+{
+    nombre:"⚔️ DPS - Bastón Astral",
+    ocupadoPor:null
+},
+
+/* HEALERS */
+
+{
+    nombre:"❤️ Healer - Santificador",
+    ocupadoPor:null
+},
+{
+    nombre:"❤️ Healer - Infortunio",
+    ocupadoPor:null
+},
+{
+    nombre:"❤️ Healer - Desenfrenado",
+    ocupadoPor:null
+},
+{
+    nombre:"❤️ Healer - Caído",
+    ocupadoPor:null
+},
+{
+    nombre:"❤️ Healer - Forjacorteza / Exaltado",
+    ocupadoPor:null
+},
+
+/* SUPPORTS */
+
+{
+    nombre:"✨ Support - Locus Malevolo",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Bastón de Maldiciones",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Tallada",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Escarcha / Arcano",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Juradores",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Enraizado",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Shadowcaller / Maldición de Vida",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Enigmático",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Mirada Firme",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Putrefacto",
+    ocupadoPor:null
+},
+{
+    nombre:"✨ Support - Sonido Equilibrado",
+    ocupadoPor:null
+},
+
+/* TANKS */
+
+{
+    nombre:"🛡️ Tank - Maza de Una Mano / Monarca de la Tormenta",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Bastón Terrúnico",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Mano de Justicia",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Monje Negro / Buscador de Grial / Guadaña de Almas",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Guardabosques",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Gran Martillo",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Martillo / Maza de Lecho",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Martillo de Forja / Bastón Equilibrado",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Maza Pesada",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Maza de Íncubo",
+    ocupadoPor:null
+},
+{
+    nombre:"🛡️ Tank - Arcano / Maldición de Vida",
+    ocupadoPor:null
+}
+
+];
+
+let historial = [];
+
+
+
+function tomarRol(indice){
+
+if(!usuarioActual){
+
+alert("Debes iniciar sesión");
+
+return;
+}
+
+if(roles[indice].ocupadoPor){
+
+alert("Rol ocupado");
+
+return;
+}
+
+roles[indice].ocupadoPor =
+usuarioActual.usuario;
+
+historial.push({
+usuario:usuarioActual.usuario,
+rol:roles[indice].nombre,
+accion:"Tomó el rol",
+fecha:new Date().toLocaleString()
+});
+
+mostrarRoles();
+mostrarHistorial();
+}
+
+function liberarRol(indice){
+
+if(
+roles[indice].ocupadoPor
+!== usuarioActual.usuario
+){
+
+alert(
+"Solo quien ocupa el rol puede liberarlo"
+);
+
+return;
+}
+
+historial.push({
+usuario:usuarioActual.usuario,
+rol:roles[indice].nombre,
+accion:"Liberó el rol",
+fecha:new Date().toLocaleString()
+});
+
+roles[indice].ocupadoPor = null;
+
+mostrarRoles();
+mostrarHistorial();
+}
+
+function crearRol(){
+
+const nombre =
+document.getElementById("nuevoRol").value;
+
+if(nombre === "") return;
+
+roles.push({
+nombre:nombre,
+ocupadoPor:null
+});
+
+mostrarRoles();
+}
+
+function mostrarRoles(){
+
+let html = "";
+
+roles.forEach((rol,index)=>{
+
+if(rol.ocupadoPor){
+
+html += `
+<div class="rol ocupado">
+
+<h3>${rol.nombre}</h3>
+
+<p>
+Estado:
+<b>Ocupado</b>
+</p>
+
+<p>
+Usuario:
+<b>${rol.ocupadoPor}</b>
+</p>
+
+${
+usuarioActual &&
+rol.ocupadoPor === usuarioActual.usuario
+
+?
+
+`<button onclick="liberarRol(${index})">
+Liberar Rol
+</button>`
+
+:
+
+""
+}
+
+</div>
+`;
+
+}else{
+
+html += `
+<div class="rol disponible">
+
+<h3>${rol.nombre}</h3>
+
+<p>
+Estado:
+<b>Disponible</b>
+</p>
+
+<button
+onclick="tomarRol(${index})">
+
+Seleccionar
+
+</button>
+
+</div>
+`;
+}
+
+});
+
+document.getElementById("roles")
+.innerHTML = html;
+}
+
+function mostrarHistorial(){
+
+let html = "";
+
+historial.forEach(item=>{
+
+html += `
+<tr>
+
+<td>${item.usuario}</td>
+
+<td>${item.rol}</td>
+
+<td>${item.accion}</td>
+
+<td>${item.fecha}</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("historial")
+.innerHTML = html;
+}
+
+mostrarRoles();
+
+</script>
+
+</body>
+</html>

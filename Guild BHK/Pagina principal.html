@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Albion Guild Manager</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.95)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e');
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:4rem;
+    color:#00e5ff;
+
+    text-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+header p{
+    margin-top:10px;
+    color:#ccc;
+    font-size:1.2rem;
+}
+
+.grid{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+.card{
+    background:rgba(15,15,15,.85);
+
+    border:2px solid #00e5ff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    transition:.3s;
+
+    box-shadow:
+    0 0 15px rgba(0,229,255,.3);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 0 25px #00e5ff;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#ccc;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:
+    linear-gradient(45deg,#00e5ff,#0084ff);
+
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.btn-update{
+    background:linear-gradient(45deg,#ffb300,#ff6f00);
+}
+
+.btn-update:hover{
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 15px #ffb300,
+    0 0 30px #ff6f00;
+}
+
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#888;
+}
+
+.status{
+    color:#00ff88;
+    font-weight:bold;
+}
+
+.coming{
+    color:#ffae00;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>⚔️ ALBION GUILD "BHK"⚔️</h1>
+
+<p>
+Panel principal de gestión de composiciones y herramientas de BHK
+</p>
+
+</header>
+
+<div class="grid">
+
+<div class="card"> 
+<h2>⚔️ Roles Brawleo</h2> 
+<p> Gestiona composiciones, selecciona armas y organiza equipos. </p> 
+<a href="Roles.html" class="btn"> 
+    Entrar 
+</a>
+</div> 
+<div class="card">
+
+<h2>🏰 Gestión de Guild</h2>
+
+<p>
+Sistema de Gestion de miembros y multas.
+</p>
+
+<a href="guild.html" class="btn">
+Entrar
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>📅 Eventos</h2>
+
+<p>
+Calendario de Ataque a los Terris o Defensa, ya sea defensa de HO, HQ o Martillar.
+</p>
+
+<a href="eventos.html" class="btn">
+Entrar
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Estadísticas</h2>
+
+<p>
+Gestión de Participación en Peleas.
+</p>
+
+<a href="Estadisticas.HTML" class="btn">
+Entrar
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>🏧 Embotelladas</h2>
+
+<p>
+Exclusivamente para llevar gestión de embotelladas "Isur".
+</p>
+
+<a href="embotelladas.html" class="btn">
+Entrar
+</a>
+
+</div>
+<div class="card"> <h2>🔧 Actualizaciones Albion</h2> 
+    <p> Consulta los últimos parches, cambios de balance y novedades oficiales. </p>
+    <p class="status"> 🟢 Enlace Oficial </p>
+    <a href="https://albiononline.com/changelog" target="_blank" class="btn btn-update"> 
+        Ver Patch Notes </a> 
+    </div>
+
+</div>
+
+<footer>
+
+<p>
+Estado del sistema:
+<span class="status">
+ONLINE
+</span>
+</p>
+
+</footer>
+
+</body>
+</html>

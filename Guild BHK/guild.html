@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gestión de Guild</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#111;
+    color:white;
+    padding:20px;
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.btn-volver{
+    text-decoration:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-volver:hover{
+    transform:scale(1.05);
+    box-shadow:
+    0 0 15px #ff9800,
+    0 0 30px #ff5722;
+}
+
+h1{
+    color:#00e5ff;
+    text-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff;
+}
+
+.panel{
+    background:#1c1c1c;
+    border:2px solid #00e5ff;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+input, select{
+    padding:10px;
+    margin:5px;
+    border-radius:8px;
+    border:1px solid #00e5ff;
+    background:#222;
+    color:white;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(45deg,#00e5ff,#008cff);
+}
+
+button:hover{
+    box-shadow:
+    0 0 15px #00e5ff,
+    0 0 30px #00e5ff;
+}
+
+.jugador{
+    background:#222;
+    border-left:4px solid #00e5ff;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+.multa{
+    background:linear-gradient(45deg,#c62828,#8e0000);
+}
+
+.quitar{
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+}
+
+.historial{
+    margin-top:10px;
+    padding:10px;
+    background:#222;
+    border-radius:8px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+
+<a href="Pagina principal.html" class="btn-volver">
+⬅ Volver
+</a>
+
+<h1>🏰 Gestión de Guild</h1>
+
+</div>
+
+<div class="panel">
+
+<h2>📋 Crear Rango</h2>
+
+<input
+type="text"
+id="nuevoRango"
+placeholder="Nombre del rango">
+
+<button onclick="crearRango()">
+Crear Rango
+</button>
+
+</div>
+
+<div class="panel">
+
+<h2>👤 Registrar Jugador</h2>
+
+<input
+type="text"
+id="nombreJugador"
+placeholder="Nombre del jugador">
+
+<select id="rangoJugador"></select>
+
+<button onclick="agregarJugador()">
+Agregar Jugador
+</button>
+
+</div>
+
+<div class="panel">
+
+<h2>💰 Total de Multas Guild</h2>
+
+<p id="totalMultas">
+0 Silver
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>📜 Jugadores</h2>
+
+<div id="listaJugadores"></div>
+
+</div>
+
+<div class="panel">
+
+<h2>📖 Historial de Multas</h2>
+
+<div id="historial"></div>
+
+</div>
+
+<script>
+
+let rangos = [
+"Guild Master",
+"Oficial",
+"Veterano",
+"Miembro",
+"Recluta"
+];
+
+let jugadores = [];
+
+let historial = [];
+
+function actualizarRangos(){
+
+let html="";
+
+rangos.forEach(rango=>{
+
+html += `
+<option value="${rango}">
+${rango}
+</option>
+`;
+
+});
+
+document.getElementById("rangoJugador").innerHTML = html;
+}
+
+function crearRango(){
+
+const nombre =
+document.getElementById("nuevoRango").value.trim();
+
+if(nombre==="") return;
+
+rangos.push(nombre);
+
+document.getElementById("nuevoRango").value="";
+
+actualizarRangos();
+}
+
+function agregarJugador(){
+
+const nombre =
+document.getElementById("nombreJugador").value.trim();
+
+const rango =
+document.getElementById("rangoJugador").value;
+
+if(nombre==="") return;
+
+jugadores.push({
+nombre,
+rango,
+multas:0
+});
+
+document.getElementById("nombreJugador").value="";
+
+mostrarJugadores();
+}
+
+function aplicarMulta(index){
+
+const cantidad =
+parseInt(prompt("Cantidad de la multa"));
+
+if(!cantidad || cantidad <= 0) return;
+
+jugadores[index].multas += cantidad;
+
+historial.push({
+jugador: jugadores[index].nombre,
+accion: "Multa",
+cantidad: cantidad,
+fecha: new Date().toLocaleString()
+});
+
+mostrarJugadores();
+mostrarHistorial();
+}
+
+function quitarMulta(index){
+
+const cantidad =
+parseInt(prompt("Cantidad a descontar"));
+
+if(!cantidad || cantidad <= 0) return;
+
+jugadores[index].multas -= cantidad;
+
+if(jugadores[index].multas < 0){
+    jugadores[index].multas = 0;
+}
+
+historial.push({
+jugador: jugadores[index].nombre,
+accion: "Quitar Multa",
+cantidad: cantidad,
+fecha: new Date().toLocaleString()
+});
+
+mostrarJugadores();
+mostrarHistorial();
+}
+
+function mostrarJugadores(){
+
+let html="";
+
+jugadores.forEach((jugador,index)=>{
+
+html += `
+<div class="jugador">
+
+<h3>🎮 ${jugador.nombre}</h3>
+
+<p>
+🏅 Rango:
+<b>${jugador.rango}</b>
+</p>
+
+<p style="
+color:${jugador.multas > 0 ? '#ff4444' : '#00ff88'};
+font-weight:bold;
+">
+
+${jugador.multas > 0
+? '🔴 Multas: '
+: '🟢 Sin multas: '}
+
+${jugador.multas.toLocaleString()} Silver
+
+</p>
+
+<button
+class="multa"
+onclick="aplicarMulta(${index})">
+
++ Multa
+
+</button>
+
+<button
+class="quitar"
+onclick="quitarMulta(${index})">
+
+Quitar Multa
+
+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("listaJugadores")
+.innerHTML = html;
+
+let total = 0;
+
+jugadores.forEach(j=>{
+total += j.multas;
+});
+
+document.getElementById("totalMultas")
+.innerHTML = total.toLocaleString() + " Silver";
+}
+
+function mostrarHistorial(){
+
+let html="";
+
+historial.slice().reverse().forEach(item=>{
+
+html += `
+<div class="historial">
+
+<b>${item.jugador}</b>
+
+<br>
+
+${item.accion}
+
+${item.cantidad.toLocaleString()} Silver
+
+<br>
+
+📅 ${item.fecha}
+
+</div>
+`;
+
+});
+
+document.getElementById("historial")
+.innerHTML = html;
+}
+
+actualizarRangos();
+
+</script>
+
+</body>
+</html>
